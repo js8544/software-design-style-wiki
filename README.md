@@ -1,73 +1,58 @@
-# React + TypeScript + Vite
+# Software Design Style Wiki
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+一个完整的软件设计风格 Wiki 站点首版，目标是把常见的软件 / 界面设计风格做成“可浏览、可比较、可学习”的网站，而不是只有几张示意图的作品集。
 
-Currently, two official plugins are available:
+## 首版范围
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- 首页：项目说明、目录概览、学习路径、代表风格入口
+- 风格索引页：支持搜索与按类别 / 时代筛选
+- 风格详情页：每个风格都有独立页面，并尽量用该风格本身的视觉语言呈现
+- 已收录 19 种风格，覆盖系统设计语言、视觉隐喻、排版/构成、叙事风格、业务/工具界面等多个维度
+- Agentation：真实接入 `https://api.consen.app/webhooks/agentation`
 
-## React Compiler
+## 技术栈
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Vite
+- React 19
+- TypeScript
+- React Router
+- Agentation
 
-## Expanding the ESLint configuration
+## 本地运行
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## 验证命令
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm run verify:styles
+npm run verify:agentation
+npm run lint
+npm run build
 ```
+
+## Agentation 路由上下文
+
+浏览器侧会把以下真实已知字段注入到发送给 Consen 的顶层 payload：
+
+- `project_id`
+- `task_id`
+- `chat_id`
+- `workspace_id`
+- `url`
+
+实现位于：
+
+- `src/lib/agentation.ts`
+- `scripts/verify-agentation.mjs`
+
+## 内容数据
+
+设计风格目录维护在：
+
+- `src/data/designStyles.ts`
+
+该文件同时驱动首页、索引页与详情页。

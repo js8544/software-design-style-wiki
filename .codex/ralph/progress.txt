@@ -4,3 +4,6 @@
 - 2026-04-25T14:40:05Z 已启用 complex-codex-delivery 与 agentation-site-feedback 技能。
 - 2026-04-25T14:40:05Z 已完成 Vite React TypeScript 脚手架、`npm install`、本地 git 初始化与分支 `codex/design-style-wiki`。
 - 2026-04-25T14:40:05Z 已写入 Ralph 工件：PRD.md / prd.json / progress.txt，准备进入 Codex 主循环。
+- 2026-04-25T14:55:30Z Codex 主循环尝试启动，但 `codex exec` 因 quota exceeded 失败，随后改为本地手工实现站点并保留失败记录。
+- 2026-04-25T14:55:30Z 已完成 19 个风格条目的内容模型、首页/索引/详情页、Agentation 路由注入桥与验证脚本。
+- 2026-04-25T14:55:30Z 验证通过：`npm run verify:styles`、`npm run verify:agentation`、`npm run lint`、`npm run build`。

@@ -1,5 +1,5 @@
 {
-  "objective": "\u5b9e\u73b0\u5e76\u90e8\u7f72\u4e00\u4e2a\u5b8c\u6574\u7684\u8f6f\u4ef6\u8bbe\u8ba1\u98ce\u683c Wiki \u7f51\u7ad9\uff0c\u5305\u542b\u4e0d\u5c11\u4e8e 18 \u4e2a\u98ce\u683c\u8be6\u60c5\u9875\u3001\u9996\u9875\u4e0e\u7d22\u5f15\u9875\u3001\u6e05\u6670\u5bfc\u822a\u3001\u98ce\u683c\u5316\u8be6\u60c5\u9875\u8868\u73b0\u3001GitHub \u843d\u5730\u3001Railway \u4e0a\u7ebf\uff0c\u4ee5\u53ca\u6307\u5411 Consen \u7684 Agentation \u96c6\u6210\u3002",
+  "objective": "实现并部署一个完整的软件设计风格 Wiki 网站，包含不少于 18 个风格详情页、首页与索引页、清晰导航、风格化详情页表现、GitHub 落地、Railway 上线，以及指向 Consen 的 Agentation 集成。",
   "acceptance_checks": [
     "npm run build",
     "npm run lint",
@@ -9,35 +9,35 @@
   "tasks": [
     {
       "id": "task-01",
-      "title": "\u5efa\u7acb\u5185\u5bb9\u6a21\u578b\u4e0e\u4fe1\u606f\u67b6\u6784",
-      "goal": "\u628a\u7ad9\u70b9\u4ece\u9ed8\u8ba4\u6a21\u677f\u6539\u9020\u6210\u5b8c\u6574 wiki \u7ed3\u6784\uff0c\u5b9a\u4e49\u98ce\u683c\u6570\u636e\u6a21\u578b\u3001\u5206\u7c7b\u3001\u5bfc\u822a\u4e0e\u8be6\u60c5\u9875\u5185\u5bb9\u9aa8\u67b6\uff0c\u5e76\u51c6\u5907\u4e0d\u5c11\u4e8e 18 \u4e2a\u98ce\u683c\u6761\u76ee\u3002",
-      "instructions": "\u4f7f\u7528\u672c\u5730 TypeScript \u6570\u636e\u6e90\u7ef4\u62a4\u98ce\u683c\u76ee\u5f55\uff1b\u81f3\u5c11\u8986\u76d6\u591a\u4e2a\u65f6\u4ee3/\u89c6\u89c9\u6d41\u6d3e/\u7cfb\u7edf\u98ce\u683c\uff0c\u4f8b\u5982 Material\u3001Fluent\u3001Human Interface\u3001Metro\u3001Skeuomorphism\u3001Neumorphism\u3001Glassmorphism\u3001Claymorphism\u3001Swiss\u3001Bauhaus\u3001Minimalism\u3001Neo-Brutalism\u3001Cyberpunk\u3001Retro Futurism\u3001Y2K\u3001Terminal/CLI\u3001Dashboard SaaS\u3001Data Visualization \u7b49\u3002\u65b0\u589e `npm run verify:styles`\uff0c\u80fd\u68c0\u67e5\u6761\u76ee\u6570\u91cf\u3001slug \u552f\u4e00\u6027\u4e0e\u5173\u952e\u5b57\u6bb5\u5b8c\u6574\u6027\u3002",
+      "title": "建立内容模型与信息架构",
+      "goal": "把站点从默认模板改造成完整 wiki 结构，定义风格数据模型、分类、导航与详情页内容骨架，并准备不少于 18 个风格条目。",
+      "instructions": "使用本地 TypeScript 数据源维护风格目录；至少覆盖多个时代/视觉流派/系统风格，例如 Material、Fluent、Human Interface、Metro、Skeuomorphism、Neumorphism、Glassmorphism、Claymorphism、Swiss、Bauhaus、Minimalism、Neo-Brutalism、Cyberpunk、Retro Futurism、Y2K、Terminal/CLI、Dashboard SaaS、Data Visualization 等。新增 `npm run verify:styles`，能检查条目数量、slug 唯一性与关键字段完整性。",
       "acceptance_checks": [
         "npm run verify:styles"
       ],
-      "status": "in_progress"
+      "status": "completed"
     },
     {
       "id": "task-02",
-      "title": "\u5b9e\u73b0\u5b8c\u6574 Wiki \u7ad9\u70b9 UI \u4e0e\u8def\u7531",
-      "goal": "\u5b9e\u73b0\u9996\u9875\u3001\u98ce\u683c\u7d22\u5f15\u9875\u3001\u8be6\u60c5\u9875\u3001\u5168\u7ad9\u5bfc\u822a\u3001\u641c\u7d22\u7b5b\u9009\u4e0e\u53ef\u590d\u7528\u7248\u5f0f\uff0c\u8ba9\u5404\u8be6\u60c5\u9875\u65e2\u7edf\u4e00\u53c8\u6709\u660e\u663e\u98ce\u683c\u5dee\u5f02\u3002",
-      "instructions": "\u57fa\u4e8e React Router \u6216\u7b49\u6548\u65b9\u6848\u5b9e\u73b0\u591a\u8def\u7531\u7ad9\u70b9\uff1b\u9996\u9875\u9700\u6709\u5b66\u4e60\u8def\u5f84\u3001\u5206\u7c7b\u5165\u53e3\u4e0e\u7edf\u8ba1\uff1b\u7d22\u5f15\u9875\u9700\u652f\u6301\u641c\u7d22/\u7b5b\u9009\uff1b\u8be6\u60c5\u9875\u9700\u5305\u542b\u591a\u6bb5\u5185\u5bb9\u6a21\u5757\u3001\u98ce\u683c token \u5c55\u793a\u3001Do/Don't\u3001\u76f8\u5173\u98ce\u683c\u4e0e\u8fd4\u56de\u8def\u5f84\u3002\u6bcf\u4e2a\u8be6\u60c5\u9875\u81f3\u5c11\u901a\u8fc7 CSS variables + theme class \u663e\u793a\u660e\u663e\u98ce\u683c\u8bed\u8a00\u5dee\u5f02\uff0c\u540c\u65f6\u4fdd\u7559\u53ef\u8bfb\u6b63\u6587\u5c42\u3002",
+      "title": "实现完整 Wiki 站点 UI 与路由",
+      "goal": "实现首页、风格索引页、详情页、全站导航、搜索筛选与可复用版式，让各详情页既统一又有明显风格差异。",
+      "instructions": "基于 React Router 或等效方案实现多路由站点；首页需有学习路径、分类入口与统计；索引页需支持搜索/筛选；详情页需包含多段内容模块、风格 token 展示、Do/Don't、相关风格与返回路径。每个详情页至少通过 CSS variables + theme class 显示明显风格语言差异，同时保留可读正文层。",
       "acceptance_checks": [
         "npm run build",
         "npm run lint"
       ],
-      "status": "pending"
+      "status": "completed"
     },
     {
       "id": "task-03",
-      "title": "\u63a5\u5165 Agentation \u4e0e\u4ea4\u4ed8\u9a8c\u8bc1\u811a\u672c",
-      "goal": "\u5c06 Agentation \u6302\u8f7d\u5230\u7ad9\u70b9\uff0c\u5e76\u786e\u4fdd\u53cd\u9988\u63d0\u4ea4\u5230 Consen webhook\uff0c\u4e14 payload \u9876\u5c42\u5305\u542b\u771f\u5b9e\u5df2\u77e5\u7684\u8def\u7531\u4e0a\u4e0b\u6587\u5b57\u6bb5\u3002",
-      "instructions": "\u4f7f\u7528 `agentation` npm \u5305\u3002\u786e\u4fdd\u6d4f\u89c8\u5668\u4fa7\u4e8b\u4ef6\u63d0\u4ea4\u5230 `https://api.consen.app/webhooks/agentation`\u3002\u9876\u5c42 payload \u4ec5\u5305\u542b\u771f\u5b9e\u5df2\u77e5\u5b57\u6bb5\uff1a`project_id=prj_01kq2gmhvxfvz9hq58kd6vtya5`\u3001`task_id=tsk_01kq2gq9frfj8r1qsqbbq4k47p`\u3001`chat_id=chat_01kpx5kfy3f8mtfs99t4gxp6ja`\u3001`workspace_id=ws_01kf0b8vzse7rb8tf8s2r1sgxj`\u3001`url`\u3002\u4e0d\u8981\u4f2a\u9020\u5176\u4ed6\u5b57\u6bb5\u3002\u65b0\u589e `npm run verify:agentation`\uff0c\u9759\u6001\u68c0\u67e5 webhook \u5730\u5740\u4e0e\u5173\u952e routing \u5b57\u6bb5\u5df2\u5199\u5165\u5b9e\u73b0\u3002",
+      "title": "接入 Agentation 与交付验证脚本",
+      "goal": "将 Agentation 挂载到站点，并确保反馈提交到 Consen webhook，且 payload 顶层包含真实已知的路由上下文字段。",
+      "instructions": "使用 `agentation` npm 包。确保浏览器侧事件提交到 `https://api.consen.app/webhooks/agentation`。顶层 payload 仅包含真实已知字段：`project_id=prj_01kq2gmhvxfvz9hq58kd6vtya5`、`task_id=tsk_01kq2gq9frfj8r1qsqbbq4k47p`、`chat_id=chat_01kpx5kfy3f8mtfs99t4gxp6ja`、`workspace_id=ws_01kf0b8vzse7rb8tf8s2r1sgxj`、`url`。不要伪造其他字段。新增 `npm run verify:agentation`，静态检查 webhook 地址与关键 routing 字段已写入实现。",
       "acceptance_checks": [
         "npm run verify:agentation",
         "npm run build"
       ],
-      "status": "pending"
+      "status": "completed"
     }
   ]
 }
