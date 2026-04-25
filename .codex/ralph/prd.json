@@ -1,0 +1,54 @@
+{
+  "objective": "Build and deploy a software design styles wiki site with 12+ themed detail pages, GitHub, Railway, and Agentation integration.",
+  "acceptance_checks": [
+    "Site has home, style index, detail pages, and about page.",
+    "At least 12 detail pages contain real structured content.",
+    "Theme/token system makes each style page visually distinct but navigable.",
+    "Agentation is mounted and points to the Consen webhook with real metadata only.",
+    "Build passes and key routes are smoke-tested locally.",
+    "Code is pushed to GitHub and deployed to Railway with a real URL."
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "Bootstrap React/Vite project, routing, shared shell, and content model",
+      "status": "in_progress",
+      "acceptance_checks": [
+        "Project files exist with installable dependencies.",
+        "Routes for home, styles, detail, and about exist.",
+        "Style data model supports theme tokens and structured wiki content."
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "Implement wiki UI, search/filter navigation, and 12+ themed detail pages",
+      "status": "pending",
+      "acceptance_checks": [
+        "At least 12 style entries are rendered from data.",
+        "Pages have distinct themed presentation.",
+        "Navigation and related-style jumps work."
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "Integrate Agentation and Railway-ready production server",
+      "status": "pending",
+      "acceptance_checks": [
+        "Agentation is mounted.",
+        "Webhook target is the Consen ingress.",
+        "Known metadata fields are included without fabrication.",
+        "Production server serves the built app on Railway PORT."
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "Run local verification and document deployment instructions",
+      "status": "pending",
+      "acceptance_checks": [
+        "Install and build pass.",
+        "Local smoke checks cover home and detail routes.",
+        "README explains run/build/deploy structure."
+      ]
+    }
+  ]
+}
