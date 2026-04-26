@@ -24,6 +24,11 @@ body {
   background:
     radial-gradient(circle at top left, rgba(124, 77, 255, 0.08), transparent 28%),
     linear-gradient(180deg, #fbfaf7 0%, #f2efe9 100%);
+  transition: background 280ms ease, color 280ms ease;
+}
+
+body.route-detail {
+  background: var(--page-bg, radial-gradient(circle at top left, rgba(124, 77, 255, 0.08), transparent 28%), linear-gradient(180deg, #fbfaf7 0%, #f2efe9 100%));
 }
 
 a {
@@ -51,6 +56,10 @@ code {
   padding: 20px 0 40px;
 }
 
+.app-shell.detail-shell {
+  padding-bottom: 56px;
+}
+
 .site-header,
 .site-footer,
 .section-block,
@@ -66,6 +75,12 @@ code {
 .style-page {
   background: rgba(255, 255, 255, 0.86);
   backdrop-filter: blur(14px);
+}
+
+body.route-detail .style-page {
+  background: var(--shell-bg, rgba(255,255,255,0.84));
+  border-color: var(--shell-border, rgba(15,23,42,0.12));
+  box-shadow: var(--shell-shadow, 0 22px 60px rgba(15,23,42,0.10));
 }
 
 .site-header,
@@ -681,3 +696,15 @@ main {
     grid-template-columns: 1fr;
   }
 }
+
+.agentation-dock { margin-top: 18px; }
+.about-page .detail-grid { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+
+body.route-detail { --page-bg: radial-gradient(circle at top left, rgba(124, 77, 255, 0.10), transparent 28%), linear-gradient(180deg, #fbfaf7 0%, #f2efe9 100%); --shell-bg: rgba(255,255,255,0.86); --shell-border: rgba(15,23,42,0.08); --shell-shadow: 0 22px 60px rgba(15,23,42,0.08); }
+body.style-skeuo { --page-bg: radial-gradient(circle at top, rgba(255,255,255,0.28), transparent 32%), linear-gradient(180deg, #6c4b33 0%, #2d1b12 100%); --shell-bg: linear-gradient(180deg, rgba(248,236,216,0.97), rgba(212,184,147,0.96)); --shell-border: rgba(93,55,28,0.65); --shell-shadow: 0 26px 80px rgba(24,12,6,0.55), inset 0 1px 0 rgba(255,255,255,0.55); }
+body.style-glass { --page-bg: radial-gradient(circle at 15% 20%, rgba(255,255,255,0.55), transparent 24%), radial-gradient(circle at 80% 0%, rgba(117,227,255,0.40), transparent 25%), linear-gradient(135deg, #6dd5ed 0%, #8f94fb 100%); --shell-bg: rgba(255,255,255,0.22); --shell-border: rgba(255,255,255,0.38); --shell-shadow: 0 28px 90px rgba(31,38,135,0.30); }
+body.style-brutal { --page-bg: linear-gradient(135deg, #ffe44d 0%, #ff7a00 100%); --shell-bg: #fffdf7; --shell-border: #111111; --shell-shadow: 14px 14px 0 #111111; }
+body.style-cyber { --page-bg: radial-gradient(circle at top, rgba(0,255,208,0.18), transparent 25%), linear-gradient(180deg, #090114 0%, #140027 55%, #03010a 100%); --shell-bg: rgba(12,14,28,0.86); --shell-border: rgba(0,255,208,0.46); --shell-shadow: 0 0 0 1px rgba(255,0,200,0.28), 0 0 48px rgba(0,255,208,0.16); }
+body.style-web1 { --page-bg: linear-gradient(180deg, #1f3cff 0%, #a9c5ff 100%); --shell-bg: #f4f4f4; --shell-border: #00158a; --shell-shadow: 0 0 0 3px #ffffff, 0 0 0 6px #00158a; }
+body.style-cyber, body.style-web1 { color: #e8f7ff; }
+body.style-cyber .site-header, body.style-cyber .site-footer, body.style-web1 .site-header, body.style-web1 .site-footer { background: var(--shell-bg); border-color: var(--shell-border); box-shadow: var(--shell-shadow); }

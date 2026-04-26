@@ -28,13 +28,31 @@ function SiteShell() {
   useAgentationFetchBridge()
   const location = useLocation()
 
+  const activeStyle = location.pathname.startsWith('/styles/') ? styleMap.get(location.pathname.replace('/styles/', '')) : undefined
+
   useEffect(() => {
-    const suffix = location.pathname === '/' ? '首页' : location.pathname.startsWith('/styles/') ? '风格详情' : '风格索引'
+    const suffix = location.pathname === '/' ? '首页' : location.pathname === '/about' ? '方法与说明' : location.pathname.startsWith('/styles/') ? '风格详情' : '风格索引'
     document.title = `${siteMeta.title} · ${suffix}`
   }, [location.pathname])
 
+  useEffect(() => {
+    const body = document.body
+    const classes = ['route-detail', 'style-skeuo', 'style-glass', 'style-brutal', 'style-cyber', 'style-web1']
+    body.classList.remove(...classes)
+    if (activeStyle) {
+      body.classList.add('route-detail')
+      const slug = activeStyle.slug
+      if (slug === 'skeuomorphism') body.classList.add('style-skeuo')
+      if (slug === 'glassmorphism') body.classList.add('style-glass')
+      if (slug === 'neo-brutalism') body.classList.add('style-brutal')
+      if (slug === 'cyberpunk-ui') body.classList.add('style-cyber')
+      if (slug === 'web1-retro') body.classList.add('style-web1')
+    }
+    return () => body.classList.remove(...classes)
+  }, [activeStyle])
+
   return (
-    <div className="app-shell">
+    <div className={`app-shell ${activeStyle ? 'detail-shell' : ''}`}>
       <header className="site-header">
         <Link to="/" className="brand-mark">
           <span className="brand-chip">Software Design Style Wiki</span>
@@ -46,7 +64,8 @@ function SiteShell() {
             首页
           </NavLink>
           <NavLink to="/styles">风格索引</NavLink>
-          <a href="#learning-tracks">学习路径</a>
+          <NavLink to="/about">方法与说明</NavLink>
+          <a href="/#learning-tracks">学习路径</a>
         </nav>
       </header>
 
@@ -54,6 +73,7 @@ function SiteShell() {
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/styles" element={<StyleIndexPage />} />
+          <Route path="/about" element={<AboutPage />} />
           <Route path="/styles/:slug" element={<StyleDetailPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
@@ -68,7 +88,7 @@ function SiteShell() {
         </div>
       </footer>
 
-      <Agentation webhookUrl={AGENTATION_WEBHOOK_URL} />
+      {(activeStyle || location.pathname === '/about') ? <div className="agentation-dock"><Agentation webhookUrl={AGENTATION_WEBHOOK_URL} /></div> : null}
     </div>
   )
 }
@@ -254,6 +274,38 @@ function StyleIndexPage() {
         {filteredStyles.map((style) => (
           <StyleCard key={style.slug} style={style} />
         ))}
+      </div>
+    </section>
+  )
+}
+
+
+function AboutPage() {
+  return (
+    <section className="section-block about-page">
+      <SectionHeading
+        eyebrow="方法与说明"
+        title="这个站如何组织软件设计风格"
+        description="我们把系统设计语言、视觉美学、叙事风格和业务界面范式放进一个可比较的知识地图里；每个详情页既是 wiki 条目，也是对应风格的视觉样本。"
+      />
+
+      <div className="detail-grid">
+        <article className="detail-card">
+          <h2>收录原则</h2>
+          <p>优先覆盖在真实软件产品中出现频率高、可区分度强、对界面表达有稳定影响的风格。首版以 12–20 个代表性条目为目标，当前站点已覆盖 19 个。</p>
+        </article>
+        <article className="detail-card">
+          <h2>页面策略</h2>
+          <p>首页与索引页保持中性、百科式框架；详情页则通过背景、容器、边框、阴影、字体气质和预览组件来体现对应风格，尽量做到“页面本身就是风格样本”。</p>
+        </article>
+        <article className="detail-card">
+          <h2>如何阅读</h2>
+          <p>建议先从索引页按类别或时代筛选，再进入具体风格页对照：看起源、看核心原则、看 Do/Don’t、看风险与相关风格，从而建立设计判断而不是只记名词。</p>
+        </article>
+        <article className="detail-card">
+          <h2>反馈入口</h2>
+          <p>Agentation 仅放在详情页和本页下方，避免干扰索引与首页浏览。如果你发现缺失风格、案例不准或视觉表达不贴切，可以直接反馈。</p>
+        </article>
       </div>
     </section>
   )
