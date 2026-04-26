@@ -129,105 +129,97 @@ function SiteShell() {
 
 function HomePage() {
   const featured = [
+    'material-design',
+    'human-interface',
     'skeuomorphism',
     'glassmorphism',
     'neo-brutalism',
     'cyberpunk',
-    'web1-retro',
-    'human-interface',
   ]
     .map((slug) => styleMap.get(slug))
     .filter((style): style is DesignStyle => Boolean(style))
 
+  const systems = designStyles.filter((style) => style.category === '系统设计语言')
+  const expressive = designStyles.filter((style) => ['视觉隐喻', '未来 / 叙事风格', '复古 / 怀旧'].includes(style.category))
+  const workbench = designStyles.filter((style) => ['企业 / 工作台', '现代主义 / 编辑'].includes(style.category))
+
   return (
     <>
-      <section className="home-hero">
-        <div className="home-hero-copy">
-          <p className="eyebrow">设计风格学习站 · 已上线 · 可反馈</p>
-          <h1>不是给你看一堆名词，而是把每种软件设计风格做成一页真正有性格的页面。</h1>
+      <section className="wiki-front-page">
+        <div className="front-page-main">
+          <p className="eyebrow">Software Design Style Wiki · Atlas / Index / Field Guide</p>
+          <h1>软件设计风格 Wiki</h1>
           <p className="lede">
-            这不是一个统一模板轻微换皮的风格目录，而是一个可浏览、可比较、可学习的软件设计风格百科：你可以按系统语言、视觉隐喻、排版构成与业务界面范式理解它们的差异。
+            一个面向学习和查阅的设计风格知识站：你可以把它当作 atlas、field guide 或带有视觉样本的参考手册，而不是只看一堆漂亮块。
           </p>
           <div className="hero-actions">
-            <Link className="primary-button" to="/styles">
-              浏览全部风格
-            </Link>
-            <Link className="secondary-button" to="/about">
-              查看方法与说明
-            </Link>
+            <Link className="primary-button" to="/styles">进入风格索引</Link>
+            <Link className="secondary-button" to="/about">阅读方法与范围</Link>
           </div>
         </div>
 
-        <div className="home-hero-board" aria-label="首页风格拼贴预览">
-          <article className="hero-style-card brutal-preview">
-            <span>高辨识度</span>
-            <strong>Neo-Brutalism</strong>
-            <p>粗边框、撞色、夸张层次</p>
-          </article>
-          <article className="hero-style-card glass-preview">
-            <span>空间感</span>
-            <strong>Glassmorphism</strong>
-            <p>透明层、景深、光斑</p>
-          </article>
-          <article className="hero-style-card web1-preview">
-            <span>怀旧感</span>
-            <strong>Web 1.0 Retro</strong>
-            <p>像素、边框、链接蓝紫色</p>
-          </article>
-          <article className="hero-style-card skeuo-preview">
-            <span>材质感</span>
-            <strong>Skeuomorphism</strong>
-            <p>皮革、压痕、物理隐喻</p>
-          </article>
-        </div>
+        <aside className="front-page-infobox">
+          <h2>站点速览</h2>
+          <dl>
+            <div><dt>条目数量</dt><dd>{designStyles.length} 个风格</dd></div>
+            <div><dt>阅读方式</dt><dd>索引 / 类别 / 学习路径 / 交叉跳转</dd></div>
+            <div><dt>页面原则</dt><dd>参考页结构优先，风格化表达服务于理解</dd></div>
+            <div><dt>反馈入口</dt><dd>详情页与方法页底部 Agentation</dd></div>
+          </dl>
+        </aside>
       </section>
 
-      <section className="home-stats-strip">
-        <div>
-          <strong>{designStyles.length}</strong>
-          <span>已收录风格</span>
-        </div>
-        <div>
-          <strong>5</strong>
-          <span>详情页结构变体</span>
-        </div>
-        <div>
-          <strong>4</strong>
-          <span>主学习维度</span>
-        </div>
-        <div>
-          <strong>Railway</strong>
-          <span>真实部署</span>
-        </div>
+      <section className="home-section atlas-entry-grid">
+        <article className="atlas-entry-card">
+          <p className="eyebrow">Browse by system</p>
+          <h2>系统设计语言</h2>
+          <p>从 Material、Fluent、Human Interface、Metro UI 开始，先理解组件模型、平台语言与交互秩序。</p>
+          <div className="track-links">
+            {systems.slice(0, 5).map((style) => <Link key={style.slug} to={`/styles/${style.slug}`}>{style.name}</Link>)}
+          </div>
+        </article>
+        <article className="atlas-entry-card">
+          <p className="eyebrow">Browse by expression</p>
+          <h2>高辨识度视觉风格</h2>
+          <p>对照 Skeuomorphism、Glassmorphism、Neo-Brutalism、Cyberpunk、Web1，看界面表面如何参与叙事。</p>
+          <div className="track-links">
+            {expressive.slice(0, 6).map((style) => <Link key={style.slug} to={`/styles/${style.slug}`}>{style.name}</Link>)}
+          </div>
+        </article>
+        <article className="atlas-entry-card">
+          <p className="eyebrow">Browse by context</p>
+          <h2>工作台与信息型界面</h2>
+          <p>把风格放回真实产品环境：Dashboard SaaS、Swiss、Data Viz Editorial、Minimalism 更适合讨论信息密度与可读性。</p>
+          <div className="track-links">
+            {workbench.slice(0, 6).map((style) => <Link key={style.slug} to={`/styles/${style.slug}`}>{style.name}</Link>)}
+          </div>
+        </article>
       </section>
 
-      <section className="home-section home-manifesto-grid">
-        <article className="manifesto-card manifesto-main">
-          <p className="eyebrow">这个站的标准</p>
-          <h2>每页既是条目，也是样本。</h2>
-          <p>
-            你进入某个详情页时，不应该只读到定义，还应该一眼看见那个风格自己的节奏：信息组织方式、容器性格、标题姿态、边框/阴影/光感、甚至链接呈现方式，都应成为知识的一部分。
-          </p>
+      <section className="home-section wiki-purpose-grid">
+        <article className="purpose-card primary">
+          <h2>这个站怎么用</h2>
+          <ul>
+            <li>先从索引页按类别或时代浏览，建立全局地图。</li>
+            <li>再进入详情页查看定义、历史、视觉语法、常见组件、适用场景与误区。</li>
+            <li>通过相关风格与学习路径做横向比较，而不是孤立地看单页。</li>
+          </ul>
         </article>
-        <article className="manifesto-card">
-          <h3>按类别学习</h3>
-          <p>系统设计语言、视觉隐喻、排版构成、叙事未来主义、业务工作台——帮助你从“长得像”走到“为什么像”。</p>
+        <article className="purpose-card">
+          <h3>它是 wiki，不是作品集</h3>
+          <p>首页要建立信息气味，详情页要像参考手册，风格化表达只是帮助你更快读懂“这个风格为什么是这样”。</p>
         </article>
-        <article className="manifesto-card">
-          <h3>按风格比较</h3>
-          <p>Material、Fluent、HIG 这类系统语言可以对照；Glass、Neo-Brutalism、Web1 这类高辨识度风格也可以横向比较。</p>
-        </article>
-        <article className="manifesto-card">
-          <h3>按使用场景落地</h3>
-          <p>每个页面都记录适用场景、常见误区与 Do / Don’t，避免把风格当成纯审美标签。</p>
+        <article className="purpose-card">
+          <h3>它也是活样本</h3>
+          <p>每个风格页仍会用不同的排版、容器、链接、注释框和信息块语言，去表现该风格自身。</p>
         </article>
       </section>
 
       <section id="featured-styles" className="home-section">
         <SectionHeading
-          eyebrow="精选风格"
-          title="从这 6 页开始，最容易看出“页面语言”本身的差异。"
-          description="这些页面在视觉层和结构层上差异更强，适合作为第一轮对照阅读。"
+          eyebrow="Featured entries"
+          title="推荐先读的六个条目"
+          description="这六页最适合作为第一轮对照：既能看风格差异，也能看知识页面如何组织。"
         />
         <div className="featured-style-grid">
           {featured.map((style) => (
@@ -237,25 +229,23 @@ function HomePage() {
       </section>
 
       <section className="home-section category-band-grid">
-        {categories
-          .filter((item) => item !== '全部')
-          .map((category) => {
-            const entries = designStyles.filter((style) => style.category === category)
-            return (
-              <Link key={category} to={`/styles?category=${encodeURIComponent(category)}`} className="category-band-card">
-                <span>{category}</span>
-                <strong>{entries.length} 个条目</strong>
-                <p>{entries.slice(0, 4).map((entry) => entry.name).join(' · ')}</p>
-              </Link>
-            )
-          })}
+        {categories.filter((item) => item !== '全部').map((category) => {
+          const entries = designStyles.filter((style) => style.category === category)
+          return (
+            <Link key={category} to={`/styles?category=${encodeURIComponent(category)}`} className="category-band-card">
+              <span>{category}</span>
+              <strong>{entries.length} 个条目</strong>
+              <p>{entries.slice(0, 4).map((entry) => entry.name).join(' · ')}</p>
+            </Link>
+          )
+        })}
       </section>
 
       <section className="home-section track-studio">
         <SectionHeading
-          eyebrow="学习路径"
-          title="如果你是产品设计师，可以这样走。"
-          description="先从系统语言建立结构感，再读视觉隐喻和叙事风格，最后回到业务型界面与工作台。"
+          eyebrow="Learning tracks"
+          title="按学习路径进入，而不是随机点样式。"
+          description="这些路径把系统语言、表面风格与业务界面串起来，适合连续学习。"
         />
         <div className="track-grid">
           {siteMeta.learningTracks.map((track) => (
@@ -439,49 +429,90 @@ function DetailRenderer({ style }: { style: DesignStyle }) {
 
   return (
     <article className={`style-page variant-${variant} ${style.theme.pageClass}`} style={tokens}>
-      {variant === 'editorial' && <EditorialDetail style={style} relatedStyles={relatedStyles} intro={commonIntro} />}
-      {variant === 'system' && <SystemDetail style={style} relatedStyles={relatedStyles} intro={commonIntro} />}
-      {variant === 'showcase' && <ShowcaseDetail style={style} relatedStyles={relatedStyles} intro={commonIntro} />}
-      {variant === 'immersive' && <ImmersiveDetail style={style} relatedStyles={relatedStyles} intro={commonIntro} />}
-      {variant === 'brutal' && <BrutalDetail style={style} relatedStyles={relatedStyles} intro={commonIntro} />}
+      <div className="wiki-page-grid">
+        <header className="wiki-article-header">
+          <div className="wiki-header-copy">
+            {commonIntro}
+            <p className="style-alias">{style.alias}</p>
+            <h1>{style.name}</h1>
+            <p className="lede">{style.intro}</p>
+          </div>
+          <aside className="wiki-infobox">
+            <h2>Quick facts</h2>
+            <dl>
+              <div><dt>Category</dt><dd>{style.category}</dd></div>
+              <div><dt>Era</dt><dd>{style.era}</dd></div>
+              <div><dt>Level</dt><dd>{style.learningLevel}</dd></div>
+              <div><dt>Hallmark</dt><dd>{style.hallmark}</dd></div>
+            </dl>
+            <div className="tag-cloud">
+              {style.tags.map((tag) => (
+                <span key={tag}>{tag}</span>
+              ))}
+            </div>
+          </aside>
+        </header>
+
+        <aside className="wiki-page-toc">
+          <h2>On this page</h2>
+          <ol>
+            <li><a href="#definition">定义</a></li>
+            <li><a href="#history">历史背景</a></li>
+            <li><a href="#traits">核心特征</a></li>
+            <li><a href="#patterns">常见模式</a></li>
+            <li><a href="#cases">代表案例</a></li>
+            <li><a href="#usage">适用场景</a></li>
+            <li><a href="#pitfalls">误区</a></li>
+            <li><a href="#related">相关风格</a></li>
+          </ol>
+        </aside>
+
+        <div className="wiki-main-column">
+          <section id="definition" className="wiki-article-section article-definition">
+            <h2>定义</h2>
+            <p>{style.intro}</p>
+          </section>
+          <section id="history" className="wiki-article-section">
+            <h2>历史背景</h2>
+            <p>{style.background}</p>
+          </section>
+          <section id="traits" className="wiki-article-section">
+            <h2>核心特征与视觉语法</h2>
+            <p>{style.vibe}</p>
+            <ul>
+              {style.principles.map((item) => <li key={item}>{item}</li>)}
+            </ul>
+          </section>
+          {variant === 'editorial' && <EditorialDetail style={style} relatedStyles={relatedStyles} intro={commonIntro} />}
+          {variant === 'system' && <SystemDetail style={style} relatedStyles={relatedStyles} intro={commonIntro} />}
+          {variant === 'showcase' && <ShowcaseDetail style={style} relatedStyles={relatedStyles} intro={commonIntro} />}
+          {variant === 'immersive' && <ImmersiveDetail style={style} relatedStyles={relatedStyles} intro={commonIntro} />}
+          {variant === 'brutal' && <BrutalDetail style={style} relatedStyles={relatedStyles} intro={commonIntro} />}
+        </div>
+      </div>
     </article>
   )
 }
 
-function EditorialDetail({ style, relatedStyles, intro }: DetailProps) {
+function EditorialDetail({ style, relatedStyles }: DetailProps) {
   return (
     <div className="detail-layout editorial-layout">
-      <header className="editorial-hero">
-        <div>
-          {intro}
-          <p className="style-alias">{style.alias}</p>
-          <h1>{style.name}</h1>
-          <p className="lede">{style.intro}</p>
-        </div>
-        <aside className="editorial-note">
-          <h2>风格摘要</h2>
-          <p>{style.hallmark}</p>
-          <div className="tag-cloud">
-            {style.tags.map((tag) => (
-              <span key={tag}>{tag}</span>
-            ))}
-          </div>
-        </aside>
-      </header>
-
-      <section className="editorial-columns">
+      <section id="patterns" className="editorial-columns">
         <div className="editorial-main-stack">
-          <DetailSection title="历史背景" content={style.background} />
-          <DetailSection title="代表气质" content={style.vibe} />
-          <BulletSection title="核心原则" items={style.principles} />
-          <BulletSection title="适用场景" items={style.useCases} />
+          <DetailSection title="信息气质" content={style.vibe} />
+          <BulletSection title="视觉与排版原则" items={style.principles} />
         </div>
         <div className="editorial-side-stack">
-          <BulletSection title="常见误区" items={style.pitfalls} />
+          <article className="detail-card note-card">
+            <h2>阅读方式</h2>
+            <p>这一类风格更适合用长文、侧注、注释块和跨段对照来呈现，因此页面结构会更接近编辑型参考页。</p>
+          </article>
           <ExampleList title="代表案例" items={style.examples} />
-          <RelatedSection relatedStyles={relatedStyles} />
         </div>
       </section>
+      <section id="usage" className="wiki-article-section"><h2>适用场景</h2><ul>{style.useCases.map((item) => <li key={item}>{item}</li>)}</ul></section>
+      <section id="pitfalls" className="wiki-article-section"><h2>风险与误区</h2><ul>{style.pitfalls.map((item) => <li key={item}>{item}</li>)}</ul></section>
+      <section id="related"><RelatedSection relatedStyles={relatedStyles} /></section>
     </div>
   )
 }

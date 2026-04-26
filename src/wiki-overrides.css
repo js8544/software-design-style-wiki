@@ -1,0 +1,36 @@
+.wiki-front-page {
+  display: grid;
+  grid-template-columns: 1.8fr 1fr;
+  gap: 24px;
+  padding: 36px;
+  background: linear-gradient(180deg, rgba(255,255,255,.88), rgba(248,244,237,.96));
+  border: 1px solid rgba(16,24,40,.08);
+  box-shadow: 0 24px 60px rgba(17,24,39,.08);
+  border-radius: 28px;
+}
+.front-page-main h1 { font-size: clamp(3rem, 6vw, 5.5rem); margin-bottom: 16px; }
+.front-page-infobox { background: #fff; border: 1px solid rgba(16,24,40,.1); border-radius: 20px; padding: 22px; }
+.front-page-infobox dl, .wiki-infobox dl { display: grid; gap: 12px; margin: 0; }
+.front-page-infobox dl div, .wiki-infobox dl div { display: grid; gap: 4px; }
+.front-page-infobox dt, .wiki-infobox dt { font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; color: #667085; }
+.front-page-infobox dd, .wiki-infobox dd { margin: 0; font-weight: 600; }
+.atlas-entry-grid, .wiki-purpose-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 18px; }
+.atlas-entry-card, .purpose-card { padding: 22px; border-radius: 22px; background: rgba(255,255,255,.86); border: 1px solid rgba(16,24,40,.08); }
+.purpose-card.primary { grid-column: span 1; }
+.wiki-page-grid { display: grid; grid-template-columns: minmax(0, 240px) minmax(0, 1fr); gap: 22px; align-items: start; }
+.wiki-article-header, .wiki-main-column { grid-column: 2; }
+.wiki-page-toc { grid-column: 1; grid-row: 1 / span 3; position: sticky; top: 18px; padding: 18px; border-radius: 18px; background: color-mix(in srgb, var(--style-surface) 92%, white); border: 1px solid var(--style-border); box-shadow: var(--style-shadow); }
+.wiki-page-toc h2 { font-size: 1rem; margin-bottom: 12px; }
+.wiki-page-toc ol { padding-left: 18px; margin: 0; display: grid; gap: 8px; }
+.wiki-article-header { display: grid; grid-template-columns: 1.5fr .9fr; gap: 20px; margin-bottom: 8px; }
+.wiki-header-copy, .wiki-infobox, .wiki-article-section { background: color-mix(in srgb, var(--style-surface) 95%, white); border: 1px solid var(--style-border); box-shadow: var(--style-shadow); border-radius: var(--style-radius); padding: 22px; }
+.wiki-header-copy h1 { margin: 12px 0; color: var(--style-text); font-family: var(--style-display); }
+.wiki-header-copy .lede { color: var(--style-muted); }
+.wiki-infobox { display: grid; gap: 16px; }
+.wiki-main-column { display: grid; gap: 18px; }
+.wiki-article-section ul, .wiki-article-section ol { margin: 0; padding-left: 20px; display: grid; gap: 10px; }
+.note-card, .swatch-card, .orbit-card { min-height: 100%; }
+@media (max-width: 980px) {
+  .wiki-front-page, .atlas-entry-grid, .wiki-purpose-grid, .wiki-article-header, .wiki-page-grid { grid-template-columns: 1fr; }
+  .wiki-page-toc, .wiki-article-header, .wiki-main-column { grid-column: auto; grid-row: auto; position: static; }
+}
